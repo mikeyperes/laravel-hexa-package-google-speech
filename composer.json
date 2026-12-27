@@ -1,10 +1,12 @@
 {
     "name": "hexawebsystems/laravel-hexa-package-google-speech",
-    "description": "Google Speech \u2014 Browser-native Web Speech API voice-to-text integration for Hexa Web Systems.",
+    "description": "Google Speech — Browser-native Web Speech API voice-to-text integration for Hexa Web Systems.",
     "type": "library",
     "license": "proprietary",
+    "version": "2.0.8",
     "require": {
-        "php": "^8.2"
+        "php": "^8.2",
+        "hexawebsystems/laravel-hexa-core": "^11.5.31"
     },
     "autoload": {
         "psr-4": {

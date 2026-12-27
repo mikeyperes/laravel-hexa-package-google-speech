@@ -5,10 +5,10 @@ Google Speech — Browser-native Web Speech API voice-to-text integration for He
 ## Identity
 
 - Kind: Laravel support package
-- Version: `2.0.7`
+- Version: `2.0.8`
 - Composer name: `hexawebsystems/laravel-hexa-package-google-speech`
 - PHP namespace: `hexa_package_google_speech`
-- Requires: `php` ^8.2
+- Requires: `php` ^8.2, `hexawebsystems/laravel-hexa-core` ^11.5.31
 - Installed: in a Hexa Core app, `packages/hexawebsystems/.`
 
 ## Features
