@@ -6,4 +6,6 @@ Dictation in the visitor's own browser through its built-in speech recognition.
 
 ## How to call it
 
-No other package calls it today. A page includes its button, `google-speech::partials.voice-button`.
+A page includes its button, `google-speech::partials.voice-button`, or draws its own and asks:
+
+- Call `hexa_package_google_speech\Settings\SpeechSettings`: `enabled` says whether dictation is shown, `language` which language to listen for.

@@ -44,13 +44,18 @@ class GoogleSpeechServiceProvider extends ServiceProvider
             'settingsRoute' => 'settings.google-speech',
             'settingsShellClass' => 'max-w-4xl',
             'docsSlug' => 'google-speech',
+            // Summary: what an administrator reads before using dictation.
+            // Issue: the steps, links and documentation told people to enable an API in Google Cloud, but no key or
+            // Google Cloud service is used, so they set up something that did nothing (found 2026-12-26).
+            // Solution: they describe what happens, recognition in the visitor's own browser; a key was not added,
+            // because the browser needs none.
+            // Test: SpeechSettingsTest::test_nothing_sends_people_to_google_cloud
             'instructions' => [
-                'Enable the Speech-to-Text API in Google Cloud.',
-                'Configure the package and verify transcription settings on the settings page.',
+                'Nothing to sign up for and no key: the visitor\'s own browser turns speech into text (Chrome or Edge).',
+                'Choose the language on the settings page and try the microphone there.',
             ],
             'apiLinks' => [
-                ['label' => 'Google Cloud Console', 'url' => 'https://console.cloud.google.com/'],
-                ['label' => 'Speech-to-Text Docs', 'url' => 'https://cloud.google.com/speech-to-text/docs'],
+                ['label' => 'Which browsers support it', 'url' => 'https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition'],
             ],
             ]);
         }
@@ -71,7 +76,7 @@ class GoogleSpeechServiceProvider extends ServiceProvider
         // Documentation
         if (class_exists(\hexa_core\Services\DocumentationService::class)) {
             app(\hexa_core\Services\DocumentationService::class)->register('google-speech', 'Google Speech', 'hexawebsystems/laravel-hexa-package-google-speech', [
-                ['title' => 'Overview', 'content' => '<p>Google Cloud Speech-to-Text API integration for voice transcription.</p>'],
+                ['title' => 'Overview', 'content' => '<p>Dictation with the speech recognition built into the visitor\'s own browser. No key and no paid service.</p>'],
             ]);
         }
     }

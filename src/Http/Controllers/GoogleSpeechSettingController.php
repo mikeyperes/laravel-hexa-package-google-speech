@@ -3,44 +3,33 @@
 namespace hexa_package_google_speech\Http\Controllers;
 
 use hexa_core\Http\Controllers\Controller;
-use hexa_core\Models\Setting;
+use hexa_package_google_speech\Settings\SpeechSettings;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
-/**
- * GoogleSpeechSettingController -- manages Google Speech integration settings.
- */
+/** The dictation settings page. */
 class GoogleSpeechSettingController extends Controller
 {
-    /**
-     * Display the Google Speech settings page.
-     *
-     * @return View
-     */
-    public function index(): View
+    /** Shows the page with the saved values filled in. */
+    public function index(SpeechSettings $settings): View
     {
-        $enabled = Setting::getValue('google_speech_enabled', '1') === '1';
-        $language = Setting::getValue('google_speech_language', 'en-US');
-
-        return view('google-speech::settings.index', compact('enabled', 'language'));
+        return view('google-speech::settings.index', [
+            'enabled' => $settings->enabled(),
+            'language' => $settings->language(),
+            'languages' => SpeechSettings::LANGUAGES,
+        ]);
     }
 
-    /**
-     * Save Google Speech settings.
-     *
-     * @param Request $request
-     * @return JsonResponse
-     */
-    public function save(Request $request): JsonResponse
+    /** Saves both values; a language the page does not offer is refused. */
+    public function save(Request $request, SpeechSettings $settings): JsonResponse
     {
-        if ($request->has('google_speech_enabled')) {
-            Setting::setValue('google_speech_enabled', $request->boolean('google_speech_enabled') ? '1' : '0');
-        }
-
-        if ($request->filled('google_speech_language')) {
-            Setting::setValue('google_speech_language', $request->input('google_speech_language'));
-        }
+        $values = $request->validate([
+            SpeechSettings::ENABLED => ['required', 'boolean'],
+            SpeechSettings::LANGUAGE => ['required', 'string', Rule::in(array_keys(SpeechSettings::LANGUAGES))],
+        ]);
+        $settings->save((bool) $values[SpeechSettings::ENABLED], $values[SpeechSettings::LANGUAGE]);
 
         return response()->json(['success' => true, 'message' => 'Google Speech settings saved.']);
     }

@@ -3,7 +3,7 @@
     "description": "Google Speech — Browser-native Web Speech API voice-to-text integration for Hexa Web Systems.",
     "type": "library",
     "license": "proprietary",
-    "version": "2.0.8",
+    "version": "2.1.0",
     "require": {
         "php": "^8.2",
         "hexawebsystems/laravel-hexa-core": "^11.5.31"

@@ -34,7 +34,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <label class="text-sm font-medium text-gray-700">Enable Voice Input</label>
-                    <p class="text-xs text-gray-400">Show the mic button on terminal pages.</p>
+                    <p class="text-xs text-gray-400">Shows the voice input panel on the terminal pages. Off hides it for everyone.</p>
                 </div>
                 <button type="button" @click="enabled = !enabled"
                     :class="enabled ? 'bg-purple-600' : 'bg-gray-300'"
@@ -47,21 +47,10 @@
             {{-- Language --}}
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Transcription Language</label>
+                <p class="mb-1 text-xs text-gray-400">The language the browser listens for on the terminal pages.</p>
                 <select x-model="language"
                     class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors">
-                    <option value="en-US">English (US)</option>
-                    <option value="en-GB">English (UK)</option>
-                    <option value="es-ES">Spanish</option>
-                    <option value="fr-FR">French</option>
-                    <option value="de-DE">German</option>
-                    <option value="pt-BR">Portuguese (Brazil)</option>
-                    <option value="it-IT">Italian</option>
-                    <option value="ja-JP">Japanese</option>
-                    <option value="ko-KR">Korean</option>
-                    <option value="zh-CN">Chinese (Mandarin)</option>
-                    <option value="ru-RU">Russian</option>
-                    <option value="ar-SA">Arabic</option>
-                    <option value="hi-IN">Hindi</option>
+                    @foreach($languages as $code => $name)<option value="{{ $code }}">{{ $name }}</option>@endforeach
                 </select>
             </div>
 
@@ -147,7 +136,7 @@ function googleSpeechSettings() {
                     body: JSON.stringify({ google_speech_enabled: this.enabled, google_speech_language: this.language }),
                 });
                 const data = await resp.json();
-                this.result = { type: data.success ? 'success' : 'error', message: data.message };
+                this.result = { type: data.success ? 'success' : 'error', message: data.errors ? Object.values(data.errors).flat().join(' ') : data.message };
             } catch (e) {
                 this.result = { type: 'error', message: 'Network error: ' + e.message };
             }

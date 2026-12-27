@@ -5,7 +5,7 @@ A button for talking into a terminal shown on a page, using the speech recogniti
 ## Identity
 
 - Kind: Laravel package
-- Version: `2.0.8`
+- Version: `2.1.0`
 - Composer name: `hexawebsystems/laravel-hexa-package-google-speech`
 - PHP namespace: `hexa_package_google_speech`
 - Package slug: `google-speech`
@@ -25,16 +25,17 @@ Hold it, speak and let go: the words are typed into the page's xterm terminal. F
 
 ### Settings page
 
-Turns dictation on or off and chooses its language. File: `src/Http/Controllers/GoogleSpeechSettingController.php`.
+Turns dictation on or off and chooses its language, for every page that reads these settings. Files: `src/Settings/SpeechSettings.php`, `src/Http/Controllers/GoogleSpeechSettingController.php`.
 
 ## How it is used
 
 - In a page: `@include('google-speech::partials.voice-button', ['terminalVar' => 'term'])`, where `terminalVar` names the page's terminal object.
+- A page with its own dictation asks `hexa_package_google_speech\Settings\SpeechSettings` whether it is on and for the language.
 - `GET /settings/google-speech` (`settings.google-speech`) and `POST /settings/google-speech` (`settings.google-speech.save`), behind Hexa Core's sign-in and role checks.
 
 ## Settings
 
-Hexa Core settings, changed on the settings page:
+Hexa Core settings, changed on the settings page; each save is written to the activity log:
 
 - `google_speech_enabled`: default on.
 - `google_speech_language`: default `en-US`.
@@ -42,9 +43,9 @@ Hexa Core settings, changed on the settings page:
 
 ## Code layout
 
-- `src/Http/Controllers`, `src/Providers`: the settings page and the wiring.
+- `src/Settings`: the two saved values. `src/Http/Controllers`, `src/Providers`: the settings page and the wiring.
 - `resources/views`: the button and the page. `routes`, `config`, `tests`.
 
 ## Tests
 
-Three basic checks: the Composer details are valid, the package holds PHP code, and its service provider loads. Run in the app's root: `php scripts/test-packages.php --package=laravel-hexa-package-google-speech`
+The two settings, that nothing points to Google Cloud, and the three basic checks. Run in the app's root: `php scripts/test-packages.php --package=laravel-hexa-package-google-speech`
