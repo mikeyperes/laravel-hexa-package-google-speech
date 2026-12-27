@@ -6,4 +6,4 @@ Dictation in the visitor's own browser through its built-in speech recognition.
 
 ## How to call it
 
-No other package calls it. It works through its own pages.
+No other package calls it today. A page includes its button, `google-speech::partials.voice-button`.

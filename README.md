@@ -1,44 +1,50 @@
-# .
+# laravel-hexa-package-google-speech
 
-Google Speech — Browser-native Web Speech API voice-to-text integration for Hexa Web Systems.
+A button for talking into a terminal shown on a page, using the speech recognition built into the visitor's own browser. The server receives no sound, and no API key or paid service is used.
 
 ## Identity
 
-- Kind: Laravel support package
+- Kind: Laravel package
 - Version: `2.0.8`
 - Composer name: `hexawebsystems/laravel-hexa-package-google-speech`
 - PHP namespace: `hexa_package_google_speech`
-- Requires: `php` ^8.2, `hexawebsystems/laravel-hexa-core` ^11.5.31
-- Installed: in a Hexa Core app, `packages/hexawebsystems/.`
+- Package slug: `google-speech`
+- Installed on: https://code.hexawebsystems.com
+
+## Required packages and tools
+
+- PHP `^8.2`.
+- `hexawebsystems/laravel-hexa-core` `^11.5.31`: saved settings, page layout, package list and documentation page.
+- In the visitor's browser: speech recognition (the Web Speech API).
 
 ## Features
 
-- **GoogleSpeechSettingController** (`src/Http/Controllers/GoogleSpeechSettingController.php`): manages Google Speech integration settings.
-- **GoogleSpeechServiceProvider** (`src/Providers/GoogleSpeechServiceProvider.php`): registers Google Speech package views, routes, and settings.
+### Voice button
+
+Hold it, speak and let go: the words are typed into the page's xterm terminal. File: `resources/views/partials/voice-button.blade.php`.
+
+### Settings page
+
+Turns dictation on or off and chooses its language. File: `src/Http/Controllers/GoogleSpeechSettingController.php`.
 
 ## How it is used
 
-Pages and endpoints:
-
-- `GET /google-speech` (`google-speech`)
-- `POST /google-speech` (`google-speech.save`)
+- In a page: `@include('google-speech::partials.voice-button', ['terminalVar' => 'term'])`, where `terminalVar` names the page's terminal object.
+- `GET /settings/google-speech` (`settings.google-speech`) and `POST /settings/google-speech` (`settings.google-speech.save`), behind Hexa Core's sign-in and role checks.
 
 ## Settings
 
-Hexa Core settings read or written by the package: `google_speech_enabled`, `google_speech_language`.
+Hexa Core settings, changed on the settings page:
 
-Config `config/google-speech.php`: `version`, `pages`.
-
-## What it calls
-
-- Outside services: `cloud.google.com`, `console.cloud.google.com`.
+- `google_speech_enabled`: default on.
+- `google_speech_language`: default `en-US`.
+- `google_speech_page_<page>`: whether a page of this package is shown.
 
 ## Code layout
 
-- Service provider: `hexa_package_google_speech\Providers\GoogleSpeechServiceProvider`.
-- Folders: `src/Http/Controllers/`, `src/Providers/`.
-- Views: `resources/views/` (2 entries).
+- `src/Http/Controllers`, `src/Providers`: the settings page and the wiring.
+- `resources/views`: the button and the page. `routes`, `config`, `tests`.
 
 ## Tests
 
-`tests/` holds 1 test file(s). Run them from the host app with `php artisan test packages/hexawebsystems/./tests`.
+Three basic checks: the Composer details are valid, the package holds PHP code, and its service provider loads. Run in the app's root: `php scripts/test-packages.php --package=laravel-hexa-package-google-speech`
